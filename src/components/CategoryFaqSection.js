@@ -53,6 +53,14 @@ const categoryFaqStyles = `
 .cat-faq-list summary::marker {
   display: none;
 }
+.cat-faq-question {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #111827;
+  line-height: 1.45;
+}
 .cat-faq-list summary::after {
   content: "+";
   position: absolute;
@@ -113,17 +121,21 @@ const CategoryFaqSection = ({ faqs, categoryName }) => {
   return (
     <div className="cat-faq-section my-4 my-md-5">
       <style dangerouslySetInnerHTML={{ __html: categoryFaqStyles }} />
-      <h3 className="cat-faq-title">Frequently Asked Questions</h3>
+      <h2 className="cat-faq-title">Frequently Asked Questions</h2>
       <div className="cat-faq-list">
         {items.map((faq, idx) => {
           const questionText = faq.question || faq.q;
           const answerText = faq.answer || faq.a;
           return (
             <details key={idx}>
-              <summary>{questionText}</summary>
-              <div className="cat-faq-desc">
-                {typeof answerText === 'string' ? <p className="mb-0">{answerText}</p> : answerText}
-              </div>
+              <summary>
+                <h3 className="cat-faq-question">{questionText}</h3>
+              </summary>
+              {typeof answerText === 'string' ? (
+                <p className="cat-faq-desc">{answerText}</p>
+              ) : (
+                <div className="cat-faq-desc">{answerText}</div>
+              )}
             </details>
           );
         })}

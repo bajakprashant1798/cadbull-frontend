@@ -27,16 +27,36 @@ import CategoryFaqSection from "@/components/CategoryFaqSection";
 
 const categoryPageFaqs = [
   {
+    question: "What is a CAD category?",
+    answer: "A CAD category is a group of related design files, such as furniture, floor plans, and electrical layouts, that helps you find the right blocks faster."
+  },
+  {
     question: "What CAD drawing categories are available on Cadbull?",
-    answer: "Cadbull offers a wide range of CAD drawing categories, including Architecture, House Plans, Landscaping, Interior Design, Structural Details, Mechanical Drawings, Electrical Blocks, 3D Drawings, and more."
+    answer: "Cadbull has 13 categories: 3D Model, Architecture, Construction, Details, DWG CAD Blocks, Electrical, Furniture, Interior Design, Landscape, Mechanical and Machinery, Projects, Structure, and Urban Design. You can pick any category from the sidebar to see its files."
+  },
+  {
+    question: "How many CAD files does Cadbull have?",
+    answer: "Cadbull has more than 270,000 free and premium CAD files across 13 categories, from architecture and furniture to structure and electrical drawings."
+  },
+  {
+    question: "What file formats are available on Cadbull?",
+    answer: "Cadbull offers files in DWG, SKP, MAX, Revit, and PDF formats. DWG is the AutoCAD drawing format, SKP is for SketchUp, and MAX is for 3ds Max."
   },
   {
     question: "Are there free CAD files available in all categories?",
-    answer: "Yes, almost every category on Cadbull includes both free and premium (Gold) CAD drawings. Users can register for a free account to download free DWG files, or subscribe to a gold plan for premium files."
+    answer: "Cadbull has free CAD files, and each file card shows a FREE or GOLD label, so you can tell before opening it. The number of free files can differ from one category to another."
+  },
+  {
+    question: "What is the difference between Free and Gold files?",
+    answer: "Free files carry a FREE label, and Gold files carry a GOLD label. Gold files belong to Cadbull's premium collection and need a Gold membership to download. You can see the current plans on the Pricing page."
+  },
+  {
+    question: "How do I download a CAD file from a category?",
+    answer: "Select a category from the sidebar, or use the search bar, then click More Details on the file you want. Download it from the file page. Gold files need a Gold membership."
   },
   {
     question: "What software can I use to open Cadbull files?",
-    answer: "Most Cadbull files are in DWG format, which can be opened with Autodesk AutoCAD. Some drawings are in SKP (SketchUp), MAX (3ds Max), or RVT (Revit) formats, compatible with their respective software."
+    answer: "DWG files open in AutoCAD and in free viewers such as Autodesk Viewer and DWG TrueView. SKP files open in SketchUp, MAX files open in 3ds Max, and Revit files open in Revit."
   }
 ];
 import { performance } from "@/utils/performance";
@@ -264,8 +284,8 @@ const Categories = ({
     : {
       title: "Categories",
       description:
-        "Choose your category according to your choice & need. In each category you will found your desire one among multiple option.",
-
+        // "Choose your category according to your choice & need. In each category you will found your desire one among multiple option.",
+        "Cadbull's Categories page lists 270,000+ free and premium CAD files across 13 categories. Browse popular collections like Architecture (121,289 files), DWG CAD Blocks (44,078), Construction (25,944), and Furniture (8,842), along with many more categories covering Electrical, Landscaping, Interior Design, Mechanical, and beyond. Every file works with AutoCAD, SketchUp, and 3ds Max, with both free and gold (premium) options available.",
       categories: catalog,
       type: "Categories",
     };
@@ -334,7 +354,11 @@ const Categories = ({
       <Head>
         <title>{currentPage > 1 ? `Cadbull Categories | Free & Premium AutoCAD DWG Files - Page ${currentPage}` : 'Cadbull Categories | Free & Premium AutoCAD DWG Files'}</title>
         <link rel="canonical" href={`${process.env.NEXT_PUBLIC_FRONT_URL}/categories`} />
-        <meta name="description" content={currentPage > 1 ? `Discover CAD Drawing Categories with free and premium DWG Files by Architecture, Structure, Interior & More. Page ${currentPage}.` : "Discover CAD Drawing Categories with free and premium DWG Files by Architecture, Structure, Interior & More."} />
+        <meta name="description" content={currentPage > 1
+          ?
+          // `Discover CAD Drawing Categories with free and premium DWG Files by Architecture, Structure, Interior & More. Page ${currentPage}.` : "Discover CAD Drawing Categories with free and premium DWG Files by Architecture, Structure, Interior & More."
+          `Browse 270,000+ free and premium AutoCAD DWG files, 3D models, and CAD blocks across 13 categories, including architecture, furniture, and interior design. Page ${currentPage}.` : "Browse 270,000+ free and premium AutoCAD DWG files, 3D models, and CAD blocks across 13 categories, including architecture, furniture, and interior design."
+        } />
 
         {/* Pagination SEO: noindex for pagination pages */}
         {currentPage > 1 && (
@@ -432,32 +456,14 @@ const Categories = ({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "What CAD drawing categories are available on Cadbull?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Cadbull offers a wide range of CAD drawing categories, including Architecture, House Plans, Landscaping, Interior Design, Structural Details, Mechanical Drawings, Electrical Blocks, 3D Drawings, and more."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Are there free CAD files available in all categories?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes, almost every category on Cadbull includes both free and premium (Gold) CAD drawings. Users can register for a free account to download free DWG files, or subscribe to a gold plan for premium files."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "What software can I use to open Cadbull files?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Most Cadbull files are in DWG format, which can be opened with Autodesk AutoCAD. Some drawings are in SKP (SketchUp), MAX (3ds Max), or RVT (Revit) formats, compatible with their respective software."
-                  }
+              "mainEntity": categoryPageFaqs.map((faq) => ({
+                "@type": "Question",
+                "name": faq.question,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": faq.answer
                 }
-              ]
+              }))
             })
           }}
         />
