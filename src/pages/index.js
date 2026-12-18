@@ -512,7 +512,7 @@ export default function Home({
                   </span>
                 </h1>
 
-                <p className="mb-4 mb-md-5">
+                <p className="mb-2 mb-md-3">
                   {/* User */}
                   <span className="text-danger">
                     {Number(lastId).toLocaleString("en-US")}+
@@ -522,6 +522,19 @@ export default function Home({
                     Files
                   </span>
                 </p>
+
+                <div className="mb-4">
+                  <a
+                    href="https://ai.cadbull.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hero-ai-link"
+                  >
+                    <span className="hero-ai-badge">AI</span>
+                    <span>AI Floor Plan Generator - AI Studio</span>
+                    <span className="hero-ai-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
                 <Link href="/categories" className="btn btn-primary">
                   Explore Files
                 </Link>
