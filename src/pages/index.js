@@ -382,13 +382,16 @@ export default function Home({
       <Head>
         <title>{currentPage > 1 ? `Autocad 2D and 3D CAD Blocks & Models Library - Page ${currentPage} | Cadbull` : 'Autocad 2D and 3D CAD Blocks & Models Library | Cadbull'}</title>
 
-        {/* ✅ SEO PAGINATION: Only index the main page, noindex pagination pages */}
+        {/* ✅ SEO PAGINATION: Only index page 1, allow crawlers to follow links on page 2+ */}
         {currentPage > 1 && (
-          <meta name="robots" content="noindex, nofollow" />
+          <meta name="robots" content="noindex, follow" />
         )}
 
-        {/* ✅ CANONICAL: Always point to main page for pagination */}
-        <link rel="canonical" href={`${process.env.NEXT_PUBLIC_FRONT_URL}`} />
+        {/* ✅ CANONICAL: Self-referencing canonical for paginated pages to avoid noindex+canonical conflict */}
+        <link
+          rel="canonical"
+          href={currentPage > 1 ? `${process.env.NEXT_PUBLIC_FRONT_URL}?page=${currentPage}` : `${process.env.NEXT_PUBLIC_FRONT_URL}`}
+        />
 
         <meta name="description" content={currentPage > 1 ? `Discover 269,000+ free & premium CAD files at Cadbull, 2D & 3D drawings, CAD blocks, & models across architecture, engineering & more. Page ${currentPage}.` : "Discover 269,000+ free & premium CAD files at Cadbull, 2D & 3D drawings, CAD blocks, & models across architecture, engineering & more."} />
 

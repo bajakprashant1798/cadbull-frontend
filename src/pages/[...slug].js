@@ -326,9 +326,12 @@ const CadLandscaping = ({ initialProjects, initialTotalPages, initialSlug, initi
         dispatch(updatesubcatserachTerm(search));
     }, [type, file_type, search]);
 
-    // Canonical URL should reflect the full path structure
+    // Canonical URL should reflect the full path structure (self-referencing for pagination)
     const frontUrl = (process.env.NEXT_PUBLIC_FRONT_URL || "https://cadbull.com").replace(/\/+$/, '');
-    const canonicalUrl = `${frontUrl}/${currentPath}`.replace(/([^:]\/)\/+/g, "$1");
+    const baseCanonicalUrl = `${frontUrl}/${currentPath}`.replace(/([^:]\/)\/+/g, "$1");
+    const canonicalUrl = currentPage > 1
+        ? `${baseCanonicalUrl}/${currentPage}`.replace(/([^:]\/)\/+/g, "$1")
+        : baseCanonicalUrl;
 
     // Dynamic breadcrumb generation for JSON-LD and SEO
     const breadcrumbItems = [
@@ -386,10 +389,10 @@ const CadLandscaping = ({ initialProjects, initialTotalPages, initialSlug, initi
                 />
                 {metaKeywords && <meta name="keywords" content={metaKeywords} />}
 
-                {/* Pagination SEO: noindex for pagination pages */}
+                {/* Pagination SEO: noindex, follow for pagination pages */}
                 {currentPage > 1 && (
                     <>
-                        <meta name="robots" content="noindex,nofollow" />
+                        <meta name="robots" content="noindex, follow" />
                     </>
                 )}
 

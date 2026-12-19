@@ -353,17 +353,20 @@ const Categories = ({
     <Fragment>
       <Head>
         <title>{currentPage > 1 ? `Cadbull Categories | Free & Premium AutoCAD DWG Files - Page ${currentPage}` : 'Cadbull Categories | Free & Premium AutoCAD DWG Files'}</title>
-        <link rel="canonical" href={`${process.env.NEXT_PUBLIC_FRONT_URL}/categories`} />
+        <link
+          rel="canonical"
+          href={currentPage > 1 ? `${process.env.NEXT_PUBLIC_FRONT_URL}/categories/${currentPage}` : `${process.env.NEXT_PUBLIC_FRONT_URL}/categories`}
+        />
         <meta name="description" content={currentPage > 1
           ?
           // `Discover CAD Drawing Categories with free and premium DWG Files by Architecture, Structure, Interior & More. Page ${currentPage}.` : "Discover CAD Drawing Categories with free and premium DWG Files by Architecture, Structure, Interior & More."
           `Browse 270,000+ free and premium AutoCAD DWG files, 3D models, and CAD blocks across 13 categories, including architecture, furniture, and interior design. Page ${currentPage}.` : "Browse 270,000+ free and premium AutoCAD DWG files, 3D models, and CAD blocks across 13 categories, including architecture, furniture, and interior design."
         } />
 
-        {/* Pagination SEO: noindex for pagination pages */}
+        {/* Pagination SEO: noindex, follow for pagination pages */}
         {currentPage > 1 && (
           <>
-            <meta name="robots" content="noindex,nofollow" />
+            <meta name="robots" content="noindex, follow" />
           </>
         )}
 

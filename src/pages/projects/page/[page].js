@@ -39,8 +39,11 @@ export default function ProjectsPage({
     <Fragment>
       <Head>
         <title>{`Autocad 2D and 3D CAD Blocks & Models Library - Page ${currentPage} | Cadbull`}</title>
-        <meta name="robots" content="noindex, nofollow" />
-        <link rel="canonical" href={`${process.env.NEXT_PUBLIC_FRONT_URL}`} />
+        <meta name="robots" content="noindex, follow" />
+        <link
+          rel="canonical"
+          href={currentPage > 1 ? `${process.env.NEXT_PUBLIC_FRONT_URL}/projects/page/${currentPage}` : `${process.env.NEXT_PUBLIC_FRONT_URL}`}
+        />
         <meta
           name="description"
           content={`Discover 269,000+ free & premium CAD files at Cadbull, 2D & 3D drawings, CAD blocks, & models across architecture, engineering & more. Page ${currentPage}.`}

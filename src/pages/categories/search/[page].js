@@ -194,10 +194,10 @@ const SearchCategories = ({initialProjects, initialTotalResults, initialTotalPag
 
         <meta name="description" content={currentPage > 1 ? `Discover a vast collection of high-quality AutoCAD DWG files. Search Cadbull for house plans, building layouts, kitchen designs, and more. Page ${currentPage}.` : "Discover a vast collection of high-quality AutoCAD DWG files. Search Cadbull for house plans, building layouts, kitchen designs, and more."} />
         
-        {/* Pagination SEO: noindex for pagination pages */}
+        {/* Pagination SEO: noindex, follow for pagination pages */}
         {currentPage > 1 && (
           <>
-            <meta name="robots" content="noindex,nofollow" />
+            <meta name="robots" content="noindex, follow" />
           </>
         )}
         
@@ -215,7 +215,10 @@ const SearchCategories = ({initialProjects, initialTotalResults, initialTotalPag
         <meta property="og:url" content={`${process.env.NEXT_PUBLIC_FRONT_URL}/categories/search`} />
         {/* <meta property="og:image" content={project?.photo_url} /> */}
         {/* <meta name="twitter:card" content="summary_large_image" /> */}
-        <link rel="canonical" href={`${process.env.NEXT_PUBLIC_FRONT_URL}/categories/search`} />
+        <link
+          rel="canonical"
+          href={currentPage > 1 ? `${process.env.NEXT_PUBLIC_FRONT_URL}/categories/search/${currentPage}` : `${process.env.NEXT_PUBLIC_FRONT_URL}/categories/search`}
+        />
         <meta name="twitter:title" content={currentPage > 1 ? `Find Your Perfect Design | Cadbull AutoCAD File Search - Page ${currentPage}` : 'Find Your Perfect Design | Cadbull AutoCAD File Search'} />
         <meta name="twitter:description" content={currentPage > 1 ? `Discover a vast collection of high-quality AutoCAD DWG files. Search Cadbull for house plans, building layouts, kitchen designs, and more. Page ${currentPage}.` : "Discover a vast collection of high-quality AutoCAD DWG files. Search Cadbull for house plans, building layouts, kitchen designs, and more."} />
         {/* <meta name="twitter:image" content={project?.photo_url} /> */}

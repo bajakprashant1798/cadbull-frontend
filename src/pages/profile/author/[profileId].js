@@ -191,8 +191,8 @@ const CompanyProfile = ({ initialProfile, initialProducts, initialPagination, se
         {/* ✅ CANONICAL URL - Always point to main profile page (page 1) */}
         <link rel="canonical" href={seoData.canonicalUrl} />
         
-        {/* ✅ NOINDEX AND NOFOLLOW for paginated pages (page 2+) */}
-        {seoData.noindex && <meta name="robots" content="noindex, nofollow" />}
+        {/* ✅ NOINDEX AND FOLLOW for paginated pages (page 2+) */}
+        {seoData.noindex && <meta name="robots" content="noindex, follow" />}
         
         {/* ✅ PAGINATION META TAGS */}
         {seoData.prevPage && <link rel="prev" href={seoData.prevPage} />}
