@@ -377,6 +377,8 @@ export default function Home({
 
 
 
+  const frontUrl = (process.env.NEXT_PUBLIC_FRONT_URL || "https://cadbull.com").replace(/\/+$/, "");
+
   return (
     <Fragment>
       <Head>
@@ -390,23 +392,23 @@ export default function Home({
         {/* ✅ CANONICAL: Self-referencing canonical for paginated pages to avoid noindex+canonical conflict */}
         <link
           rel="canonical"
-          href={currentPage > 1 ? `${process.env.NEXT_PUBLIC_FRONT_URL}?page=${currentPage}` : `${process.env.NEXT_PUBLIC_FRONT_URL}`}
+          href={currentPage > 1 ? `${frontUrl}/?page=${currentPage}` : `${frontUrl}/`}
         />
 
         <meta name="description" content={currentPage > 1 ? `Discover 269,000+ free & premium CAD files at Cadbull, 2D & 3D drawings, CAD blocks, & models across architecture, engineering & more. Page ${currentPage}.` : "Discover 269,000+ free & premium CAD files at Cadbull, 2D & 3D drawings, CAD blocks, & models across architecture, engineering & more."} />
 
         {/* Pagination SEO: Previous/Next links */}
         {currentPage > 1 && (
-          <link rel="prev" href={currentPage === 2 ? `${process.env.NEXT_PUBLIC_FRONT_URL}` : `${process.env.NEXT_PUBLIC_FRONT_URL}?page=${currentPage - 1}`} />
+          <link rel="prev" href={currentPage === 2 ? `${frontUrl}/` : `${frontUrl}/?page=${currentPage - 1}`} />
         )}
         {currentPage < totalPages && (
-          <link rel="next" href={`${process.env.NEXT_PUBLIC_FRONT_URL}?page=${currentPage + 1}`} />
+          <link rel="next" href={`${frontUrl}/?page=${currentPage + 1}`} />
         )}
 
         <meta property="og:title" content={currentPage > 1 ? `Autocad 2D and 3D CAD Blocks & Models Library - Page ${currentPage} | Cadbull` : 'Autocad 2D and 3D CAD Blocks & Models Library | Cadbull'} />
         <meta property="og:description" content={currentPage > 1 ? `Discover 269,000+ free & premium CAD files at Cadbull, 2D & 3D drawings, CAD blocks, & models across architecture, engineering & more. Page ${currentPage}.` : "Discover 269,000+ free & premium CAD files at Cadbull, 2D & 3D drawings, CAD blocks, & models across architecture, engineering & more."} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${process.env.NEXT_PUBLIC_FRONT_URL}`} />
+        <meta property="og:url" content={`${frontUrl}/`} />
         <meta property="og:image" content={projects && projects.length > 0 ? projects[0]?.photo_url || logo : logo} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
